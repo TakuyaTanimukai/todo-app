@@ -1,0 +1,419 @@
+/* リセットと基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #4A90E2;
+    --primary-hover: #357ABD;
+    --danger-color: #E74C3C;
+    --danger-hover: #C0392B;
+    --success-color: #27AE60;
+    --text-primary: #2C3E50;
+    --text-secondary: #7F8C8D;
+    --text-muted: #95A5A6;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8F9FA;
+    --bg-hover: #E9ECEF;
+    --border-color: #DEE2E6;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+/* コンテナ */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* ヘッダー */
+.app-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* メイン */
+.app-main {
+    padding: 30px 20px;
+}
+
+/* TODO入力フォーム */
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.todo-input {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    outline: none;
+    transition: var(--transition);
+}
+
+.todo-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.todo-input::placeholder {
+    color: var(--text-muted);
+}
+
+.btn-add {
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-add:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+}
+
+/* TODOコントロール */
+.todo-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.todo-count {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.todo-count span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* フィルター */
+.todo-filters {
+    display: flex;
+    gap: 5px;
+    background: var(--bg-secondary);
+    padding: 4px;
+    border-radius: var(--border-radius);
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.filter-btn.active {
+    color: white;
+    background: var(--primary-color);
+}
+
+/* TODOリスト */
+.todo-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    transition: var(--transition);
+}
+
+.todo-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-item.editing {
+    padding: 8px;
+}
+
+/* チェックボックス */
+.todo-checkbox {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    cursor: pointer;
+    accent-color: var(--success-color);
+}
+
+/* TODO内容 */
+.todo-content {
+    flex: 1;
+    font-size: 16px;
+    word-break: break-word;
+    cursor: pointer;
+    user-select: none;
+}
+
+.todo-item.completed .todo-content {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* TODO編集 */
+.todo-edit-input {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    outline: none;
+}
+
+/* TODO削除ボタン */
+.btn-delete {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: white;
+    background: var(--danger-color);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    opacity: 0;
+}
+
+.todo-item:hover .btn-delete {
+    opacity: 1;
+}
+
+.btn-delete:hover {
+    background: var(--danger-hover);
+    transform: scale(1.05);
+}
+
+/* TODOアクション */
+.todo-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-clear {
+    padding: 10px 20px;
+    font-size: 14px;
+    color: var(--danger-color);
+    background: transparent;
+    border: 2px solid var(--danger-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-clear:hover {
+    color: white;
+    background: var(--danger-color);
+}
+
+.btn-clear:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* フッター */
+.app-footer {
+    padding: 20px;
+    text-align: center;
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* 空の状態 */
+.todo-list:empty::after {
+    content: 'TODOがありません';
+    display: block;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-item {
+    animation: fadeIn 0.3s ease;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        border-radius: 12px;
+    }
+
+    .app-header {
+        padding: 24px 16px;
+    }
+
+    .app-header h1 {
+        font-size: 28px;
+    }
+
+    .app-main {
+        padding: 20px 16px;
+    }
+
+    .todo-form {
+        flex-direction: column;
+    }
+
+    .btn-add {
+        width: 100%;
+    }
+
+    .todo-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .todo-filters {
+        justify-content: center;
+    }
+
+    .todo-item {
+        padding: 14px;
+    }
+
+    .todo-content {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 425px) {
+    .app-header h1 {
+        font-size: 24px;
+    }
+
+    .todo-input,
+    .btn-add {
+        font-size: 15px;
+        padding: 12px 14px;
+    }
+
+    .filter-btn {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+    .todo-item {
+        padding: 12px;
+    }
+
+    .todo-content {
+        font-size: 14px;
+    }
+}
+
+/* フォーカススタイル（アクセシビリティ） */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ダークモード対応（オプション） */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-primary: #E8E8E8;
+        --text-secondary: #B0B0B0;
+        --text-muted: #808080;
+        --bg-primary: #1E1E1E;
+        --bg-secondary: #2A2A2A;
+        --bg-hover: #3A3A3A;
+        --border-color: #404040;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .todo-item {
+        background: var(--bg-primary);
+    }
+}
